@@ -1,1 +1,69 @@
-Welcome to the blockchain-messaging-protocol wiki!
+# Welcome to the BMP Wiki
+
+**Blockchain Messaging Protocol** - A production-ready, end-to-end encrypted P2P messaging system.
+
+## Quick Links
+
+- [🚀 Getting Started](Getting-Started)
+- [🏗️ Architecture Overview](Architecture)
+- [🔐 Cryptography Guide](Cryptography)
+- [⛓️ Blockchain Design](Blockchain)
+- [📡 Network Protocol](Network-Protocol)
+- [📁 File Transfer](File-Transfer)
+- [📊 Performance Benchmarks](Benchmarks)
+- [🔧 API Reference](API-Reference)
+- [🧪 Testing Guide](Testing)
+- [🛠️ Development Guide](Development)
+
+---
+
+## What is BMP?
+
+BMP is a decentralized messaging protocol that combines:
+
+- **End-to-end encryption** using modern cryptography (Ed25519, X25519, ChaCha20-Poly1305)
+- **Blockchain-based message logging** for integrity and non-repudiation
+- **P2P networking** for censorship resistance
+- **File transfer** with chunking and hash verification
+
+## Key Features
+
+| Feature | Description |
+|---------|-------------|
+| 🔐 **128-bit Security** | Ed25519 signatures + X25519 key exchange |
+| ⚡ **High Performance** | 300K+ encryptions/sec, O(1) block lookups |
+| 📁 **2GB File Transfer** | Chunked with progress tracking |
+| ⛓️ **Production Blockchain** | Atomic persistence, chain sync, Merkle proofs |
+| 🧪 **Fully Tested** | 122 unit tests with 100% core coverage |
+
+## Architecture
+
+```
+┌─────────────────────────────────────────────────────────┐
+│                     CLI / API Layer                      │
+├─────────────────────────────────────────────────────────┤
+│                  Transmission Engine                     │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐ │
+│  │   Chunker   │  │   Media     │  │   Callbacks     │ │
+│  └─────────────┘  └─────────────┘  └─────────────────┘ │
+├─────────────────────────────────────────────────────────┤
+│                    Protocol Layer                        │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐ │
+│  │  Messages   │  │   Crypto    │  │  Serialization  │ │
+│  └─────────────┘  └─────────────┘  └─────────────────┘ │
+├─────────────────────────────────────────────────────────┤
+│                    Network Layer                         │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐ │
+│  │    P2P      │  │   Registry  │  │  Conn. Pool     │ │
+│  └─────────────┘  └─────────────┘  └─────────────────┘ │
+├─────────────────────────────────────────────────────────┤
+│                   Storage Layer                          │
+│  ┌─────────────┐  ┌─────────────┐  ┌─────────────────┐ │
+│  │ Blockchain  │  │   Indexes   │  │  Merkle Proofs  │ │
+│  └─────────────┘  └─────────────┘  └─────────────────┘ │
+└─────────────────────────────────────────────────────────┘
+```
+
+## License
+
+MIT License - See [LICENSE](../LICENSE)
